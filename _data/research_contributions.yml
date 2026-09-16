@@ -1,0 +1,24 @@
+# Shared entries for both homepages. Add an entry here, not in the page markup.
+- id: chinese-medical-dialogue
+  url: https://github.com/Toyhom/Chinese-medical-dialogue-data
+  en:
+    title: Chinese-medical-dialogue-data
+    description: High-quality Chinese medical question-answer dataset.
+  zh:
+    title: Chinese-medical-dialogue-data
+    description: 高质量的中文医疗问答数据集。
+
+- id: songguo-fund
+  en:
+    title: CCF-Baidu Songguo Fund
+    description: January–December 2025 · Participant (Student Lead).
+  zh:
+    title: CCF-百度松果基金
+    description: 2025年1月—12月 · 参与（学生负责人）。
+
+- id: reviewing
+  venues: [ACL ARR, NeurIPS, ICML, Neural Networks]
+  en:
+    title: Reviewer
+  zh:
+    title: 审稿人

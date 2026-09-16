@@ -39,12 +39,10 @@ author_profile: true
 
 ## 📚 Publication (* indicates co-first authors)
 
-{% include publications.md %}
+{% include publications.md lang="en" %}
 
 ## 🔬 Research Contribution
-- [Chinese-medical-dialogue-data](https://github.com/Toyhom/Chinese-medical-dialogue-data): High-quality Chinese medical question-answer dataset.
-- CCF-Baidu Songguo Fund (CCF-百度松果基金), 2025/01 - 2025/12, Participant (Student Lead) 
-- Reviewer: ACL ARR
+{% include research-contributions.html lang="en" %}
 
 {% include friend-easter-egg.html lang="en" %}
 

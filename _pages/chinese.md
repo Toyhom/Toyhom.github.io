@@ -32,20 +32,18 @@ redirect_from:
 - 2022年6月 - 2025年1月：计算机技术硕士，天津大学，中国天津。导师：[Prof. Bo Wang](https://cic.tju.edu.cn/faculty/wangbo/index.htm) 。
 - 2018年9月 - 2022年6月：计算机科学与技术工学学士，东北大学秦皇岛分校，中国秦皇岛。
 
-## 🧭 研究图谱
+## 🧭 研究概览
 
 {% include research-map.html lang="zh" %}
 
 -------------
 
-## 📚 Publication（*表示共同一作）
+## 📚 论文发表（*表示共同一作）
 
-{% include publications.md %}
+{% include publications.md lang="zh" %}
 
 ## 🔬 科研贡献
-- [Chinese-medical-dialogue-data](https://github.com/Toyhom/Chinese-medical-dialogue-data)：高质量的中文医疗问答数据集。
-- CCF-百度松果基金，2025年1月 - 2025年12月，参与（学生负责人）。
-- 审稿人：ACL ARR, NeurIPS, ICML, Neural Networks
+{% include research-contributions.html lang="zh" %}
 
 {% include friend-easter-egg.html lang="zh" %}
 

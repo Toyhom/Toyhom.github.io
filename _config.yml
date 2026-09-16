@@ -125,6 +125,7 @@ include:
   - _pages
   - files
 exclude:
+  - scripts
   - _drafts
   - _posts
   - _publications

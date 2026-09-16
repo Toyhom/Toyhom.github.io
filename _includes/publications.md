@@ -85,8 +85,8 @@
 
   <section class="publication-section publication-section--featured">
     <div class="publication-section__header">
-      <h3 class="publication-section__title">Selected Publications</h3>
-      <span class="publication-section__count">{{ representative_publications | size }} papers</span>
+      <h3 class="publication-section__title">{% if include.lang == "zh" %}代表性论文{% else %}Selected Publications{% endif %}</h3>
+      <span class="publication-section__count">{{ representative_publications | size }} {% if include.lang == "zh" %}篇{% else %}papers{% endif %}</span>
     </div>
     {% for pub in representative_publications %}
       {% include publication-card.html pub=pub %}
@@ -95,8 +95,8 @@
 
   <section class="publication-section">
     <div class="publication-section__header">
-      <h3 class="publication-section__title">Other Publications</h3>
-      <span class="publication-section__count">{{ other_publications | size }} papers</span>
+      <h3 class="publication-section__title">{% if include.lang == "zh" %}其他论文{% else %}Other Publications{% endif %}</h3>
+      <span class="publication-section__count">{{ other_publications | size }} {% if include.lang == "zh" %}篇{% else %}papers{% endif %}</span>
     </div>
     {% for pub in other_publications %}
       {% include publication-card.html pub=pub %}
@@ -105,8 +105,8 @@
 
   <section class="publication-section">
     <div class="publication-section__header">
-      <h3 class="publication-section__title">Preprints</h3>
-      <span class="publication-section__count">{{ preprint_publications | size }} papers</span>
+      <h3 class="publication-section__title">{% if include.lang == "zh" %}预印本{% else %}Preprints{% endif %}</h3>
+      <span class="publication-section__count">{{ preprint_publications | size }} {% if include.lang == "zh" %}篇{% else %}papers{% endif %}</span>
     </div>
     {% for pub in preprint_publications %}
       {% include publication-card.html pub=pub %}

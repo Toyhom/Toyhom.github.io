@@ -1,41 +1,25 @@
 {
-	"name": "Minimal Mistakes",
-	"icons": [
-		{
-			"src": "\/images\/android-chrome-36x36.png?v=M44lzPylqQ",
-			"sizes": "36x36",
-			"type": "image\/png",
-			"density": 0.75
-		},
-		{
-			"src": "\/images\/android-chrome-48x48.png?v=M44lzPylqQ",
-			"sizes": "48x48",
-			"type": "image\/png",
-			"density": 1
-		},
-		{
-			"src": "\/images\/android-chrome-72x72.png?v=M44lzPylqQ",
-			"sizes": "72x72",
-			"type": "image\/png",
-			"density": 1.5
-		},
-		{
-			"src": "\/images\/android-chrome-96x96.png?v=M44lzPylqQ",
-			"sizes": "96x96",
-			"type": "image\/png",
-			"density": 2
-		},
-		{
-			"src": "\/images\/android-chrome-144x144.png?v=M44lzPylqQ",
-			"sizes": "144x144",
-			"type": "image\/png",
-			"density": 3
-		},
-		{
-			"src": "\/images\/android-chrome-192x192.png?v=M44lzPylqQ",
-			"sizes": "192x192",
-			"type": "image\/png",
-			"density": 4
-		}
-	]
+  "name": "Yihong Tang | 唐义鸿",
+  "short_name": "Yihong Tang",
+  "description": "Yihong Tang’s research homepage",
+  "lang": "en",
+  "start_url": "../",
+  "scope": "../",
+  "display": "browser",
+  "background_color": "#f3f8f7",
+  "theme_color": "#174b54",
+  "icons": [
+    {
+      "src": "icon-192.png?v=yt-20260916",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png?v=yt-20260916",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
