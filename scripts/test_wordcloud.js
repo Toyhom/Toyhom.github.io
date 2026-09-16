@@ -11,4 +11,5 @@ assert.deepEqual(frequencies([]), []);
 assert.deepEqual(frequencies([{ title: null, abstract: null }]), []);
 assert.equal(frequencies([{ title: "Reasoning", abstract: "reasoning" }])[0].count, 2);
 assert(!frequencies([{ abstract: "https://example.com/hiddenword <b>agents</b>" }]).some(x => x.term === "hiddenword"));
+assert.deepEqual(frequencies([{ title: "three high often like fine improving enhancing extensive performance" }]), []);
 console.log("Title/abstract frequency counts and edge cases passed.");

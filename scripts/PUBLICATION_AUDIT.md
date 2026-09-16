@@ -61,3 +61,20 @@ regenerates the images; manual data edits use `build_wordcloud.py`.
 Validation includes tokenizer tests, PNG dimensions/transparency and corpus-hash
 checks, preservation of research copy, and browser previews using the actual
 complete homepage theme at desktop and phone widths in both languages.
+
+
+## Simplified word cloud — user-requested refinement, 2026-09-16
+
+The subsequent design revision removes the central summary card, source note,
+and legend, while retaining the existing upper-left title. The images now use a
+normal compact layout with no central exclusion region. Expanded common and
+academic stopwords, a minimum frequency of 8, and a maximum of 28 displayed terms
+currently retain 24 terms. Font sizes span approximately 5.5:1 using a normalized
+power mapping. Colors are seeded random choices from a fixed muted palette,
+independent of topic categories.
+
+Desktop 1200×650 indexed PNG is 34,030 bytes (previously 139,221); mobile 720×680
+is 19,861 bytes (previously 99,098). Indexed PNG was smaller than lossless WebP
+in the same-image comparison, so only the smaller PNG variants are shipped.
+The image-content hash now invalidates cached images even when the publication
+corpus is unchanged. No publication or contribution content is changed.

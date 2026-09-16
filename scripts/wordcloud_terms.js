@@ -10,7 +10,19 @@
     "paper propose proposed presents present introduce introduces show shows demonstrate demonstrates " +
     "results experimental experiments existing novel approach method methods framework based however " +
     "further specifically first well significantly effective effectively various new achieve achieves " +
-    "compared including address work https http www com github org code available").split(/\s+/));
+    "compared including address work https http www com github org code available " +
+    "one two three four five six seven eight nine ten often like unlike many several " +
+    "high higher highest low lower lowest large larger small smaller fine level levels " +
+    "improve improves improved improving enhance enhances enhanced enhancing " +
+    "extensive extensively performance quality significant significantly substantial " +
+    "advance advances advancement advancements recent recently current currently " +
+    "better best good great overall general generally specific specifically particular " +
+    "provide provides provided providing enable enables enabled enabling " +
+    "obtain obtains obtained employ employs employed lead leads leading " +
+    "result resulting thus therefore furthermore consequently moreover nevertheless " +
+    "important crucial key different multiple various respective respectively " +
+    "via toward towards among amongst beyond within without become becomes " +
+    "playing driven multi").split(/\s+/));
   var plurals = {
     agents: "agent", models: "model", llms: "llm", roles: "role", characters: "character",
     personas: "persona", dialogues: "dialogue", systems: "system", responses: "response",

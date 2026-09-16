@@ -1,26 +1,14 @@
 {% if include.lang == "zh" %}
   {% assign map = site.data.research_map.zh %}
   {% assign eyebrow = "论文驱动的研究星图" %}
-  {% assign source_note = "由标题、摘要与关键词自动聚合" %}
 {% else %}
   {% assign map = site.data.research_map.en %}
   {% assign eyebrow = "Publication-driven constellation" %}
-  {% assign source_note = "Auto-built from titles, abstracts, and keywords" %}
 {% endif %}
 
 <style>
-  .research-constellation {
-    margin: 1rem 0 1.7rem;
-  }
-
-  .research-constellation__header {
-    align-items: flex-end;
-    display: flex;
-    gap: 1rem;
-    justify-content: space-between;
-    margin-bottom: 0.85rem;
-  }
-
+  .research-constellation { margin: 1rem 0 1.7rem; }
+  .research-constellation__header { margin-bottom: 0.85rem; }
   .research-constellation__eyebrow {
     color: #2f6f9f;
     font-size: 0.76rem;
@@ -29,146 +17,41 @@
     margin-bottom: 0.28rem;
     text-transform: uppercase;
   }
-
   .research-constellation__title {
     color: #1f2933;
     font-size: 1.14rem;
     font-weight: 800;
     line-height: 1.28;
   }
-
-  .research-constellation__note {
-    color: #66717c;
-    font-size: 0.82rem;
-    white-space: nowrap;
-  }
-
   .research-constellation__stage {
-    background:
-      radial-gradient(circle at 50% 50%, rgba(63, 143, 114, 0.12), transparent 30%),
-      linear-gradient(135deg, #fbfcfd 0%, #f4f7f8 100%);
+    background: #fbfcfd;
     border: 1px solid #e1e7ea;
     border-radius: 8px;
-    min-height: 29rem;
     overflow: hidden;
-    position: relative;
   }
-
-  .research-constellation__cloud {
-    display: block;
-    position: absolute;
-    inset: 0;
-  }
-
+  .research-constellation__cloud { display: block; }
   .research-constellation__cloud img {
     display: block;
-    position: absolute;
-    inset: 0;
     width: 100%;
-    height: 100%;
-    max-width: none;
+    height: auto;
     margin: 0;
+    aspect-ratio: 1200 / 650;
     object-fit: contain;
   }
-
-  .research-constellation__core {
-    background: #ffffff;
-    border: 1px solid #d7e5df;
-    border-left: 5px solid #3f8f72;
-    border-radius: 8px;
-    box-shadow: 0 10px 26px rgba(31, 41, 51, 0.08);
-    left: 50%;
-    max-width: 21rem;
-    padding: 0.95rem 1rem;
-    position: absolute;
-    text-align: center;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 58%;
-    z-index: 2;
-  }
-
-  .research-constellation__core-title {
-    color: #1f2933;
-    font-weight: 800;
-    line-height: 1.32;
-    margin-bottom: 0.35rem;
-  }
-
-  .research-constellation__core-body {
-    color: #56616d;
-    font-size: 0.9rem;
-    line-height: 1.45;
-  }
-
-  .research-constellation__legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 0.7rem;
-  }
-
-  .research-constellation__legend-item {
-    align-items: center;
-    color: #55616d;
-    display: inline-flex;
-    font-size: 0.82rem;
-    gap: 0.34rem;
-  }
-
-  .research-constellation__swatch {
-    border-radius: 50%;
-    display: inline-block;
-    height: 0.58rem;
-    width: 0.58rem;
-  }
-
   @media (max-width: 640px) {
-    .research-constellation__header {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .research-constellation__note {
-      white-space: normal;
-    }
-
-    .research-constellation__stage {
-      min-height: 34rem;
-    }
-
-    .research-constellation__core {
-      width: 72%;
-    }
+    .research-constellation__cloud img { aspect-ratio: 720 / 680; }
   }
 </style>
 
 <div class="research-constellation">
   <div class="research-constellation__header">
-    <div>
-      <div class="research-constellation__eyebrow">{{ eyebrow }}</div>
-      <div class="research-constellation__title">{{ map.core_title }}</div>
-    </div>
-    <div class="research-constellation__note">{{ source_note }}</div>
+    <div class="research-constellation__eyebrow">{{ eyebrow }}</div>
+    <div class="research-constellation__title">{{ map.core_title }}</div>
   </div>
-
   <div class="research-constellation__stage" id="research-constellation-{{ include.lang | default: 'en' }}">
     <picture class="research-constellation__cloud">
-      <source media="(max-width: 640px)" srcset="{{ '/images/research-wordcloud-mobile.png' | relative_url }}?v={{ site.data.research_wordcloud.corpus_hash }}">
-      <img src="{{ '/images/research-wordcloud.png' | relative_url }}?v={{ site.data.research_wordcloud.corpus_hash }}" width="1600" height="1000" alt="{% if include.lang == 'zh' %}由全部论文标题和摘要生成的词频云图{% else %}Word cloud generated from all publication titles and abstracts{% endif %}" decoding="async">
+      <source media="(max-width: 640px)" srcset="{{ '/images/research-wordcloud-mobile.png' | relative_url }}?v={{ site.data.research_wordcloud.asset_hash }}">
+      <img src="{{ '/images/research-wordcloud.png' | relative_url }}?v={{ site.data.research_wordcloud.asset_hash }}" width="1200" height="650" alt="{% if include.lang == 'zh' %}论文标题和摘要中的高频研究词汇{% else %}Frequent research terms from publication titles and abstracts{% endif %}" decoding="async">
     </picture>
-    <div class="research-constellation__core">
-      <div class="research-constellation__core-title">{{ map.core_title }}</div>
-      <div class="research-constellation__core-body">{{ map.outcome }}</div>
-    </div>
-  </div>
-
-  <div class="research-constellation__legend">
-    <span class="research-constellation__legend-item"><span class="research-constellation__swatch" style="background:#8ed1b1;"></span>Role & persona</span>
-    <span class="research-constellation__legend-item"><span class="research-constellation__swatch" style="background:#8bb8d8;"></span>Reasoning</span>
-    <span class="research-constellation__legend-item"><span class="research-constellation__swatch" style="background:#f2a5a5;"></span>Safety</span>
-    <span class="research-constellation__legend-item"><span class="research-constellation__swatch" style="background:#d9b8f0;"></span>Dialogue</span>
-    <span class="research-constellation__legend-item"><span class="research-constellation__swatch" style="background:#e7cf7b;"></span>Evaluation & applications</span>
   </div>
 </div>

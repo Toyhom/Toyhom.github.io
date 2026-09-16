@@ -1,13 +1,13 @@
-"""Build real PNG word clouds from every local publication's title and abstract.
+"""Build compact, frequency-scaled word clouds from local titles and abstracts.
 
-No browser JavaScript or external fonts are needed on the live website.
-The center remains clear for the existing, unchanged research summary card.
-Run this after updating publications.yml; commit the generated images and manifest.
+Only terms occurring at least MIN_FREQUENCY times are eligible, capped at MAX_WORDS.
+Images are optimized indexed PNGs; no browser JavaScript.
 """
 import hashlib
 import json
 import math
 import os
+import random
 import subprocess
 from pathlib import Path
 
@@ -15,6 +15,15 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
+MIN_FREQUENCY = 8
+MAX_WORDS = 28
+PALETTE = ["#236b72", "#355e87", "#5b7196", "#478670", "#817299", "#a47e48"]
+RANDOM_SEED = 20260916
+BACKGROUND = "#fbfcfd"
+
+
+def select_terms(terms):
+    return [term for term in terms if term["count"] >= MIN_FREQUENCY][:MAX_WORDS]
 
 
 def corpus():
@@ -48,68 +57,73 @@ def overlaps(a, b):
     return a[0] < b[2] and a[2] > b[0] and a[1] < b[3] and a[3] > b[1]
 
 
-def color(word):
-    # Same topic families as the original legend, darkened for legible text.
-    import re
-    if re.search(r"safety|jailbreak|attack|robustness|security|hallucination|risk|conflict", word):
-        return "#ac4f59"
-    if re.search(r"reasoning|policy|reinforcement|prompt|optimization|reward|thought|rlvr|cognition", word):
-        return "#376f9b"
-    if re.search(r"dialogue|emotion|empathy|empathetic|generation|persona|personality|history|memory|response", word):
-        return "#83659c"
-    if re.search(r"evaluation|benchmark|survey|industry|application|query|intent|preference|metric|governance", word):
-        return "#987c32"
-    return "#367b62"
-
-
-def render(terms, width, height, reserved, path):
+def render(terms, width, height, stem):
     fontfile = font_path()
-    selected = terms[:60]
-    for scale in (1, .9, .8, .7, .6, .5):
+    selected = select_terms(terms)
+    if not selected:
+        raise RuntimeError("No terms meet the frequency threshold")
+    high, low = selected[0]["count"], selected[-1]["count"]
+    largest = width * .15
+    smallest = largest / 5.5
+    for scale in (1, .95, .9, .85, .8, .75, .7):
         placed = []
         for index, term in enumerate(selected):
-            size = round((22 + 90 * math.sqrt(term["count"] / selected[0]["count"])) * scale)
+            # Normalize the observed range, with stronger contrast than square-root sizing.
+            weight = (term["count"] - low) / (high - low) if high != low else 1
+            size = round((smallest + (largest-smallest) * weight ** 1.25) * scale)
             font = ImageFont.truetype(fontfile, size)
             bbox = font.getbbox(term["term"])
-            w, h = bbox[2] - bbox[0] + 18, bbox[3] - bbox[1] + 18
-            for step in range(9000):
-                angle = step * .14 + index * .7
-                radius = step * .14
+            padding = 12
+            w, h = bbox[2] - bbox[0] + padding, bbox[3] - bbox[1] + padding
+            for step in range(6500):
+                angle = step * .17 + index * .55
+                radius = step * .13
                 x = round(width / 2 + math.cos(angle) * radius * width / height - w / 2)
                 y = round(height / 2 + math.sin(angle) * radius - h / 2)
                 box = (x, y, x+w, y+h)
-                if x < 30 or y < 30 or x+w > width-30 or y+h > height-30:
+                if x < 28 or y < 28 or x+w > width-28 or y+h > height-28:
                     continue
-                if overlaps(box, reserved) or any(overlaps(box, p["box"]) for p in placed):
+                if any(overlaps(box, p["box"]) for p in placed):
                     continue
-                placed.append({"term": term["term"], "box": box, "font": font, "bbox": bbox})
+                placed.append({"term": term["term"], "box": box, "font": font,
+                               "bbox": bbox, "size": size})
                 break
         if len(placed) == len(selected):
             break
     if len(placed) != len(selected):
         raise RuntimeError("Cannot place all terms without overlap")
-    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    image = Image.new("RGB", (width, height), BACKGROUND)
     draw = ImageDraw.Draw(image)
+    rng = random.Random(RANDOM_SEED)
     for word in placed:
         x, y, _, _ = word["box"]
         left, top, _, _ = word["bbox"]
-        draw.text((x+9-left, y+9-top), word["term"], font=word["font"], fill=color(word["term"]))
-    image.save(path, optimize=True)
-    return {"width": width, "height": height, "words": len(placed), "reserved": list(reserved)}
+        draw.text((x+6-left, y+6-top), word["term"], font=word["font"], fill=rng.choice(PALETTE))
+    # Indexed PNG beat lossless WebP in this text-only artwork comparison.
+    image.quantize(colors=96, method=Image.Quantize.MEDIANCUT).save(stem.with_suffix(".png"), optimize=True)
+    return {"width": width, "height": height, "words": len(placed),
+            "min_font_size": min(w["size"] for w in placed),
+            "max_font_size": max(w["size"] for w in placed),
+            "png_bytes": stem.with_suffix(".png").stat().st_size}
 
 
 def main():
     papers = corpus()
     terms = frequencies(papers)
-    if not terms:
-        raise RuntimeError("No publication text to render")
-    desktop = render(terms, 1600, 1000, (280, 320, 1320, 680), ROOT / "images/research-wordcloud.png")
-    mobile = render(terms, 900, 1350, (35, 435, 865, 915), ROOT / "images/research-wordcloud-mobile.png")
-    manifest = {"corpus_hash": fingerprint(papers), "publications": len(papers),
-                "abstracts": sum(bool(p["abstract"]) for p in papers),
-                "desktop": desktop, "mobile": mobile}
+    desktop = render(terms, 1200, 650, ROOT / "images/research-wordcloud")
+    mobile = render(terms, 720, 680, ROOT / "images/research-wordcloud-mobile")
+    paths = [ROOT / "images" / (stem + ext)
+             for stem in ("research-wordcloud", "research-wordcloud-mobile")
+             for ext in (".png",)]
+    asset_hash = hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()[:16]
+    manifest = {"corpus_hash": fingerprint(papers), "asset_hash": asset_hash,
+                "publications": len(papers), "abstracts": sum(bool(p["abstract"]) for p in papers),
+                "min_frequency": MIN_FREQUENCY, "max_words": MAX_WORDS,
+                "palette": PALETTE, "random_seed": RANDOM_SEED,
+                "terms": select_terms(terms), "desktop": desktop, "mobile": mobile}
     (ROOT / "_data/research_wordcloud.yml").write_text(yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8")
-    print(f"Generated desktop/mobile PNGs from {len(papers)} papers; {len(terms)} unique terms.")
+    print(f"Generated {desktop['words']} terms (frequency >= {MIN_FREQUENCY}), "
+          f"desktop PNG {desktop['png_bytes']} bytes; mobile {mobile['png_bytes']} bytes.")
 
 
 if __name__ == "__main__":
