@@ -33,30 +33,32 @@ To support this, all changes to the underlying code appear as a closed issue wit
 
 ## 主页内容维护（中英文共用）
 
-- 论文：编辑 `_data/publications.yml`。每条记录包含 `title`、`authors`、`venue`、
-  `category`（`representative` / `other` / `preprint`）、`abstract` 和 `links`。
-  保留摘要来源与核验日期。研究词云会在页面加载时自动读取**全部条目**的标题和摘要，
-  无需另画图片、填写关键词或重新生成静态图。页面访问时不会请求外部论文网站。
-- 科研贡献：编辑 `_data/research_contributions.yml`。每个条目有稳定的 `id` 和
-  `en` / `zh` 文案；可选 `url`；审稿机构使用共用的 `venues` 数组。两个页面通过
-  `_includes/research-contributions.html` 循环呈现，新增条目无需修改页面。
-- 词云的说明、覆盖率和词频表已中英文化；词汇保留论文原文英文，避免翻译改变词频。
-
-更新摘要与检查数据：
+- 论文数据保存在 `_data/publications.yml`；原始摘要、来源和核验日期用于生成词云。
+- 研究区块的原始文案保存在 `_data/research_map.yml`。保持原来的标题、中心说明、
+  图例和布局，仅用真实 PNG 图片替换原图。图片不依赖访问者的 JavaScript，
+  不在网页中添加关键词标题、统计数字或词频表。
+- 科研贡献从 `_data/research_contributions.yml` 读取。`en` / `zh` 各自保留
+  原有文案，`separator` 控制原来的标点；通过共享 include 循环呈现。
 
 ```sh
 python -m pip install -r scripts/requirements.txt
 python scripts/refresh_publications.py          # 仅核验，不修改文件
-python scripts/refresh_publications.py --write  # 将成功核验的原始摘要写回
+python scripts/refresh_publications.py --write  # 更新摘要并重新生成词云
+python scripts/build_wordcloud.py              # 手动修改论文后重新生成图片
 python scripts/test_publications.py
+python scripts/test_wordcloud.py
 node scripts/test_wordcloud.js
 ```
 
-摘要采集支持 ACL Anthology、arXiv、NeurIPS 和 Crossref。采集前检查标题与作者；
-失败时保留原数据、输出 REVIEW/MISSING SOURCE 并返回非零退出码，不生成虚构摘要。
-它只更新本地已有条目，不会自动把同名作者的论文加入列表。新增论文仍先添加一条
-本地记录，再运行采集脚本。首次核验与来源说明见 `scripts/PUBLICATION_AUDIT.md`。
+词云生成器需要 Python、Pillow 和 Node.js；本地自动使用 Arial Bold，Linux 使用
+DejaVu Sans Bold，也可用 `WORDCLOUD_FONT` 指定字体文件。生成后一起提交
+`images/research-wordcloud.png`、`images/research-wordcloud-mobile.png` 和
+`_data/research_wordcloud.yml`。该数据文件仅用于图片缓存版本和离线核验，不显示在网页上。
+标题和摘要各计一次，过滤停用词并合并常见复数；不使用手工关键词加权。
 
+摘要采集支持 ACL Anthology、arXiv、NeurIPS 和 Crossref，核对标题与作者。
+失败时保留原数据并返回非零退出码，不生成虚构摘要。脚本只更新本地已有条目，
+不会把同名作者的论文自动加入列表。首次核验与来源说明见 `scripts/PUBLICATION_AUDIT.md`。
 
 ### 个人网站图标
 

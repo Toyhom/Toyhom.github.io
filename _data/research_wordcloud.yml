@@ -1,0 +1,21 @@
+corpus_hash: b0caf27f71c6fe89
+publications: 17
+abstracts: 17
+desktop:
+  width: 1600
+  height: 1000
+  words: 60
+  reserved:
+  - 280
+  - 320
+  - 1320
+  - 680
+mobile:
+  width: 900
+  height: 1350
+  words: 60
+  reserved:
+  - 35
+  - 435
+  - 865
+  - 915

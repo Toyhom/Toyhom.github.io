@@ -39,7 +39,7 @@ author_profile: true
 
 ## 📚 Publication (* indicates co-first authors)
 
-{% include publications.md lang="en" %}
+{% include publications.md %}
 
 ## 🔬 Research Contribution
 {% include research-contributions.html lang="en" %}

@@ -84,6 +84,8 @@ def main():
     if args.write:
         path.write_text(yaml.safe_dump(papers, allow_unicode=True, sort_keys=False,
                                       width=100), encoding="utf-8")
+        from build_wordcloud import main as rebuild_wordcloud
+        rebuild_wordcloud()
     print(f"Verified {verified}/{len(papers)} abstracts; unresolved entries were left unchanged.")
     if verified != len(papers):
         raise SystemExit(1)

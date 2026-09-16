@@ -32,15 +32,15 @@ redirect_from:
 - 2022年6月 - 2025年1月：计算机技术硕士，天津大学，中国天津。导师：[Prof. Bo Wang](https://cic.tju.edu.cn/faculty/wangbo/index.htm) 。
 - 2018年9月 - 2022年6月：计算机科学与技术工学学士，东北大学秦皇岛分校，中国秦皇岛。
 
-## 🧭 研究概览
+## 🧭 研究图谱
 
 {% include research-map.html lang="zh" %}
 
 -------------
 
-## 📚 论文发表（*表示共同一作）
+## 📚 Publication（*表示共同一作）
 
-{% include publications.md lang="zh" %}
+{% include publications.md %}
 
 ## 🔬 科研贡献
 {% include research-contributions.html lang="zh" %}

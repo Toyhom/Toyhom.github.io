@@ -3,7 +3,7 @@
   {% for contribution in site.data.research_contributions %}
   {% assign translation = contribution[contribution_lang] | default: contribution.en %}
   <li>
-    {% if contribution.url %}<a href="{{ contribution.url | escape }}">{{ translation.title | escape }}</a>{% else %}{{ translation.title | escape }}{% endif %}{% if contribution_lang == "zh" %}：{% else %}: {% endif %}
+    {% if contribution.url %}<a href="{{ contribution.url | escape }}">{{ translation.title | escape }}</a>{% else %}{{ translation.title | escape }}{% endif %}{{ translation.separator | escape }}
     {% if contribution.venues %}{{ contribution.venues | join: ", " | escape }}{% else %}{{ translation.description | escape }}{% endif %}
   </li>
   {% endfor %}

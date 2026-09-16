@@ -36,25 +36,28 @@ network and were **not** added. No additional publication was confidently
 attributed to this homepage owner in this search. This is a reconciliation of
 the available records, not a guarantee of exhaustive coverage of all indexes.
 
-## Word-cloud policy
+## Corrected rendering policy — 2026-09-16
 
-Both languages use the same original-language corpus, read directly from
-`site.data.publications`. Every title and abstract is counted once. Curated
-keywords were removed and no longer influence frequencies. The implementation
-lowercases words, merges explicitly listed common plurals, removes stopwords,
-URLs and markup, and packs up to 60 terms into a measured, collision-free SVG.
-Size is a monotonic square-root transform of frequency. Color is decorative,
-not an inferred topic classification. The expandable table reports exact counts
-for every retained term. Missing abstracts are disclosed in the coverage line
-instead of silently fabricating content or dropping the paper's title.
+The initial client-side cloud was replaced after a real-theme layout regression:
+its figure inherited the theme's flex layout, allowing the empty SVG stage to
+collapse. The isolated component preview had failed to catch this conflict.
 
-## Validation
+The final version keeps the original `research_map.yml` copy, header, central
+summary card, legend, and stage layout, replacing only the visualization with
+pre-generated transparent PNGs. These load through `picture` / `img`, without
+JavaScript or network metadata fetching. Desktop and mobile images reserve the
+center for the original summary. No added keyword heading, methodology panel,
+frequency table, or coverage count is displayed. Unrequested page/publication
+heading changes were reverted; contribution text now preserves the original
+wording separately for each language rather than unifying the reviewer lists.
 
-- Offline publication/contribution schema checks and word-frequency/layout tests.
-- Rendered the three changed Liquid components in English and Chinese using
-  a temporary Liquid-compatible preview; verified all 17 abstracts are embedded.
-- Browser checks of English and Chinese/narrow-width previews: cloud renders,
-  coverage reads 17/17, contribution entries agree, and publication headings
-  are localized. Word placement has no visible overlap or clipping.
-- Full Jekyll build was not run: Ruby/Bundler is not installed in this environment.
-  The temporary component preview is not a substitute for a full theme build.
+Both images count every local publication title and abstract once, excluding
+curated keywords. Counts are lowercased, common plurals merged, stopwords removed.
+The script packs the top 60 terms without overlap or collision with the center.
+Topic colors follow the original legend; font size reflects frequency. A corpus
+hash detects stale generated images. `refresh_publications.py --write` also
+regenerates the images; manual data edits use `build_wordcloud.py`.
+
+Validation includes tokenizer tests, PNG dimensions/transparency and corpus-hash
+checks, preservation of research copy, and browser previews using the actual
+complete homepage theme at desktop and phone widths in both languages.
