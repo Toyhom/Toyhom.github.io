@@ -17,9 +17,6 @@ author_profile: true
         I study how large language models can adapt to people and simulate individual behavior. My work on <span class="bio-topic">personalized agents</span> explores how agents use long-term memory to learn a user’s preferences. For <span class="bio-topic">human-like agents</span>, I study how role-playing models reason from a character’s perspective and stay consistent across conversations.
     </p>
     <p>
-        From September 2023 to March 2024, I interned as an algorithm engineer at <span class="bio-inst">Kuaishou</span> in Beijing, where I evaluated 28 dialogue models across 12 task types and studied how well role-playing agents stay in character.
-    </p>
-    <p>
         I am always open to academic discussions and collaborations. Please feel free to reach out!
     </p>
 </div>
