@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "中文页面"
+title: ""
 permalink: /chinese/
 author_profile: true
 redirect_from:

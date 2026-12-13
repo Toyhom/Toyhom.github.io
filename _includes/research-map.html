@@ -1,14 +1,13 @@
 {% if include.lang == "zh" %}
   {% assign map = site.data.research_map.zh %}
-  {% assign eyebrow = "论文驱动的研究星图" %}
+  {% assign caption = "论文驱动的研究星图" %}
 {% else %}
   {% assign map = site.data.research_map.en %}
-  {% assign eyebrow = "Publication-driven constellation" %}
+  {% assign caption = "Publication-driven constellation" %}
 {% endif %}
 
 <div class="research-constellation">
   <div class="research-constellation__header">
-    <div class="research-constellation__eyebrow">{{ eyebrow }}</div>
     <div class="research-constellation__title">{{ map.core_title }}</div>
   </div>
   <div class="research-constellation__stage" id="research-constellation-{{ include.lang | default: 'en' }}">
@@ -17,4 +16,5 @@
       <img src="{{ '/images/research-wordcloud.png' | relative_url }}?v={{ site.data.research_wordcloud.asset_hash }}" width="1200" height="650" alt="{% if include.lang == 'zh' %}论文标题和摘要中的高频研究词汇{% else %}Frequent research terms from publication titles and abstracts{% endif %}" decoding="async">
     </picture>
   </div>
+  <div class="research-constellation__caption">{{ caption }}</div>
 </div>
