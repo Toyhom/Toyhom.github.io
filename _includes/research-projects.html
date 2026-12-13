@@ -9,7 +9,7 @@
       <h3 class="project-card__title" lang="{{ name_lang }}">{{ names.title | escape }}</h3>
       <span class="project-card__period">{{ details.period | escape }}</span>
     </div>
-    <p class="project-card__role"><span lang="{{ name_lang }}">{{ names.role | split: " · " | first | escape }}</span> · {{ details.role | split: " · " | last | escape }}</p>
+    <p class="project-card__role" lang="{{ name_lang }}">{{ names.role | escape }}</p>
   </article>
   {% endfor %}
 </div>

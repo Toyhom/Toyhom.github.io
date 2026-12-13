@@ -34,30 +34,3 @@
     title: 面向大模型智能体的全态记忆设计关键技术研究
     period: 2026年1月 - 2027年1月
     role: 哈尔滨工业大学点子基金（博士研究生） · 主持
-- id: hitsz-huawei
-  en:
-    title: Building Agents for Complex Industry Tasks
-    period: 2026/03 - 2027/03
-    role: HITSZ–Huawei AI Innovation Lab · Participant (Student Lead)
-  zh:
-    title: 面向行业场景的复杂智能体构建技术
-    period: 2026年3月 - 2027年3月
-    role: 哈尔滨工业大学（深圳）-华为人工智能创新实验室合作项目 · 参与（学生负责人）
-- id: songguo-fund
-  en:
-    title: Affective Agents through Role-Playing
-    period: 2025/01 - 2025/12
-    role: CCF-Baidu Songguo Fund · Participant (Student Lead)
-  zh:
-    title: 基于角色扮演的情感智能体
-    period: 2025年1月 - 2025年12月
-    role: CCF-百度松果基金 · 参与（学生负责人）
-- id: nsfc-implicit-attitudes
-  en:
-    title: Analyzing Implicit Attitudes in Dialogue Using Language and Cognitive Graphs
-    period: 2024/01 - 2024/12
-    role: NSFC General Program · Participant
-  zh:
-    title: 融合语言和认知图谱的心理内隐态度自动化分析与智能对话应用
-    period: 2024年1月 - 2024年12月
-    role: 国家自然科学基金面上项目 · 参与
