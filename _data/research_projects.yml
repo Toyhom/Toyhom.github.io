@@ -25,15 +25,6 @@
     title: 可扩展角色扮演智能体的构建与群体模拟应用研究
     period: 2027年1月 - 2027年12月
     role: 深圳河套学院培育型学生培育项目 · 主持
-- id: hitsz-huawei
-  en:
-    title: Building Agents for Complex Industry Tasks
-    period: 2026/03 - 2027/03
-    role: HITSZ–Huawei AI Innovation Lab · Participant (Student Lead)
-  zh:
-    title: 面向行业场景的复杂智能体构建技术
-    period: 2026年3月 - 2027年3月
-    role: 哈尔滨工业大学（深圳）-华为人工智能创新实验室合作项目 · 参与（学生负责人）
 - id: hit-memory
   en:
     title: Designing Holistic Memory for LLM Agents
@@ -43,6 +34,15 @@
     title: 面向大模型智能体的全态记忆设计关键技术研究
     period: 2026年1月 - 2027年1月
     role: 哈尔滨工业大学点子基金（博士研究生） · 主持
+- id: hitsz-huawei
+  en:
+    title: Building Agents for Complex Industry Tasks
+    period: 2026/03 - 2027/03
+    role: HITSZ–Huawei AI Innovation Lab · Participant (Student Lead)
+  zh:
+    title: 面向行业场景的复杂智能体构建技术
+    period: 2026年3月 - 2027年3月
+    role: 哈尔滨工业大学（深圳）-华为人工智能创新实验室合作项目 · 参与（学生负责人）
 - id: songguo-fund
   en:
     title: Affective Agents through Role-Playing
