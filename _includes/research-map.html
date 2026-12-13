@@ -6,43 +6,6 @@
   {% assign eyebrow = "Publication-driven constellation" %}
 {% endif %}
 
-<style>
-  .research-constellation { margin: 1rem 0 1.7rem; }
-  .research-constellation__header { margin-bottom: 0.85rem; }
-  .research-constellation__eyebrow {
-    color: #2f6f9f;
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.28rem;
-    text-transform: uppercase;
-  }
-  .research-constellation__title {
-    color: #1f2933;
-    font-size: 1.14rem;
-    font-weight: 800;
-    line-height: 1.28;
-  }
-  .research-constellation__stage {
-    background: #fbfcfd;
-    border: 1px solid #e1e7ea;
-    border-radius: 8px;
-    overflow: hidden;
-  }
-  .research-constellation__cloud { display: block; }
-  .research-constellation__cloud img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    aspect-ratio: 1200 / 650;
-    object-fit: contain;
-  }
-  @media (max-width: 640px) {
-    .research-constellation__cloud img { aspect-ratio: 720 / 680; }
-  }
-</style>
-
 <div class="research-constellation">
   <div class="research-constellation__header">
     <div class="research-constellation__eyebrow">{{ eyebrow }}</div>

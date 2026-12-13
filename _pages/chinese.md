@@ -13,30 +13,36 @@ redirect_from:
 
 ## 🌟 关于我 
 
-<div style="background: #f8f9fa; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); line-height: 1.6;">
-    <p style="margin-bottom: 15px;">
-        自2025年3月起，我在 <span style="color: #2196F3; font-weight: 500;">哈尔滨工业大学（深圳）</span> 计算机技术专业攻读博士学位，师从 <strong>Prof. Kehai Chen</strong>。自2025年9月起，我也在 <span style="color: #2196F3; font-weight: 500;">深圳河套学院（SLAI）</span> 进行研究学习。在此之前，我于 <span style="color: #2196F3; font-weight: 500;">天津大学</span> 获得了硕士学位，师从 <strong>Prof. Bo Wang</strong>。
+<div class="bio-card">
+    <p>
+        自2025年3月起，我在 <span class="bio-inst">哈尔滨工业大学（深圳）</span> 计算机技术专业攻读博士学位，师从 <strong>Prof. Kehai Chen</strong>。自2025年9月起，我也在 <span class="bio-inst">深圳河套学院（SLAI）</span> 进行研究学习。在此之前，我于 <span class="bio-inst">天津大学</span> 获得了硕士学位，师从 <strong>Prof. Bo Wang</strong>。
     </p>
-    <p style="margin-bottom: 15px;">
-        我的主要研究兴趣集中在 <span style="color: #4CAF50; font-weight: 500;">自然语言处理（NLP）、大语言模型（LLMs）、智能体（Agents） 以及 角色扮演（Role-Playing）</span>。 我致力于探索 LLM 在模拟人类行为与交互方面的潜力。具体而言，我关注如何构建具有更强推理能力和个性化的角色扮演智能体，并深入研究这些智能体在复杂交互场景下的鲁棒性。我的目标是推动智能体从单一工具向更拟人的交互伙伴进化。
+    <p>
+        我的主要研究兴趣集中在 <span class="bio-topic">自然语言处理（NLP）、大语言模型（LLMs）、智能体（Agents） 以及 角色扮演（Role-Playing）</span>。 我致力于探索 LLM 在模拟人类行为与交互方面的潜力。具体而言，我关注如何构建具有更强推理能力和个性化的角色扮演智能体，并深入研究这些智能体在复杂交互场景下的鲁棒性。我的目标是推动智能体从单一工具向更拟人的交互伙伴进化。
     </p>
     <p>
         我非常乐意参与学术讨论和合作，请随时与我联系！
     </p>
 </div>
--------------
 
 ## 🎓 教育经历
+
+<div class="edu-timeline" markdown="1">
+
 - 2025年9月 - 至今：联合培养，深圳河套学院，中国深圳。导师：[Prof. Min Zhang](https://www.slai.edu.cn/teacher/149)。
 - 2025年3月 - 至今：计算机技术博士，哈尔滨工业大学（深圳），中国深圳。导师：[Prof. Kehai Chen](https://faculty.hitsz.edu.cn/chenkehai) 。
 - 2022年6月 - 2025年1月：计算机技术硕士，天津大学，中国天津。导师：[Prof. Bo Wang](https://cic.tju.edu.cn/faculty/wangbo/index.htm) 。
 - 2018年9月 - 2022年6月：计算机科学与技术工学学士，东北大学秦皇岛分校，中国秦皇岛。
 
+</div>
+
 ## 🧭 研究图谱
 
 {% include research-map.html lang="zh" %}
 
--------------
+## 🧪 科研项目
+
+{% include research-projects.html lang="zh" %}
 
 ## 📚 Publication（*表示共同一作）
 

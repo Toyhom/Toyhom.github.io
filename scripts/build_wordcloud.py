@@ -17,9 +17,11 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 MIN_FREQUENCY = 8
 MAX_WORDS = 28
-PALETTE = ["#236b72", "#355e87", "#5b7196", "#478670", "#817299", "#a47e48"]
+PALETTE = ["#245a63", "#2f5d7c", "#3a7665", "#5a6f8c", "#7c6f8e", "#9a7b4f"]
 RANDOM_SEED = 20260916
-BACKGROUND = "#fbfcfd"
+BACKGROUND = "#FFFFFF"
+MARGIN = 36
+WORD_GAP = 16
 
 
 def select_terms(terms):
@@ -73,20 +75,19 @@ def render(terms, width, height, stem):
             size = round((smallest + (largest-smallest) * weight ** 1.25) * scale)
             font = ImageFont.truetype(fontfile, size)
             bbox = font.getbbox(term["term"])
-            padding = 12
-            w, h = bbox[2] - bbox[0] + padding, bbox[3] - bbox[1] + padding
+            w, h = bbox[2] - bbox[0] + WORD_GAP, bbox[3] - bbox[1] + WORD_GAP
             for step in range(6500):
                 angle = step * .17 + index * .55
                 radius = step * .13
                 x = round(width / 2 + math.cos(angle) * radius * width / height - w / 2)
                 y = round(height / 2 + math.sin(angle) * radius - h / 2)
                 box = (x, y, x+w, y+h)
-                if x < 28 or y < 28 or x+w > width-28 or y+h > height-28:
+                if x < MARGIN or y < MARGIN or x+w > width-MARGIN or y+h > height-MARGIN:
                     continue
                 if any(overlaps(box, p["box"]) for p in placed):
                     continue
                 placed.append({"term": term["term"], "box": box, "font": font,
-                               "bbox": bbox, "size": size})
+                               "bbox": bbox, "size": size, "weight": weight})
                 break
         if len(placed) == len(selected):
             break
@@ -98,7 +99,10 @@ def render(terms, width, height, stem):
     for word in placed:
         x, y, _, _ = word["box"]
         left, top, _, _ = word["bbox"]
-        draw.text((x+6-left, y+6-top), word["term"], font=word["font"], fill=rng.choice(PALETTE))
+        colors = PALETTE[:3] if word["weight"] >= .4 else PALETTE[3:]
+        inset = WORD_GAP // 2
+        draw.text((x + inset - left, y + inset - top), word["term"],
+                  font=word["font"], fill=rng.choice(colors))
     # Indexed PNG beat lossless WebP in this text-only artwork comparison.
     image.quantize(colors=96, method=Image.Quantize.MEDIANCUT).save(stem.with_suffix(".png"), optimize=True)
     return {"width": width, "height": height, "words": len(placed),

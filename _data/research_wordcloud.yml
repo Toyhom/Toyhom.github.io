@@ -1,16 +1,16 @@
 corpus_hash: b0caf27f71c6fe89
-asset_hash: f0cca91dfd4b26cb
+asset_hash: b37ba033918e7d20
 publications: 17
 abstracts: 17
 min_frequency: 8
 max_words: 28
 palette:
-- '#236b72'
-- '#355e87'
-- '#5b7196'
-- '#478670'
-- '#817299'
-- '#a47e48'
+- '#245a63'
+- '#2f5d7c'
+- '#3a7665'
+- '#5a6f8c'
+- '#7c6f8e'
+- '#9a7b4f'
 random_seed: 20260916
 terms:
 - term: role
@@ -65,13 +65,13 @@ desktop:
   width: 1200
   height: 650
   words: 24
-  min_font_size: 33
-  max_font_size: 180
-  png_bytes: 34030
+  min_font_size: 31
+  max_font_size: 171
+  png_bytes: 33278
 mobile:
   width: 720
   height: 680
   words: 24
   min_font_size: 20
   max_font_size: 108
-  png_bytes: 19861
+  png_bytes: 20149

@@ -1,0 +1,13 @@
+{% assign project_lang = include.lang | default: "en" %}
+<div class="research-projects">
+  {% for project in site.data.research_projects %}
+  {% assign details = project[project_lang] | default: project.en %}
+  <article class="project-card">
+    <div class="project-card__header">
+      <h3 class="project-card__title">{{ details.title | escape }}</h3>
+      <span class="project-card__period">{{ details.period | escape }}</span>
+    </div>
+    <p class="project-card__role">{{ details.role | escape }}</p>
+  </article>
+  {% endfor %}
+</div>

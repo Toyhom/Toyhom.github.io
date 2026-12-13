@@ -8,15 +8,6 @@
     title: Chinese-medical-dialogue-data
     description: 高质量的中文医疗问答数据集。
     separator: ：
-- id: songguo-fund
-  en:
-    title: CCF-Baidu Songguo Fund (CCF-百度松果基金)
-    separator: ', '
-    description: 2025/01 - 2025/12, Participant (Student Lead)
-  zh:
-    title: CCF-百度松果基金
-    separator: ，
-    description: 2025年1月 - 2025年12月，参与（学生负责人）。
 - id: reviewing
   en:
     title: Reviewer
