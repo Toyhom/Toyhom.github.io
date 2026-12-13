@@ -2,17 +2,17 @@
   url: https://github.com/Toyhom/Chinese-medical-dialogue-data
   en:
     title: Chinese-medical-dialogue-data
-    description: High-quality Chinese medical question-answer dataset.
+    description: An open dataset of over 800,000 Chinese medical questions and answers across multiple specialties.
     separator: ': '
   zh:
     title: Chinese-medical-dialogue-data
-    description: 高质量的中文医疗问答数据集。
+    description: 开源中文医疗问答数据集，涵盖多个专科的 80 万余条医患问答。
     separator: ：
 - id: reviewing
   en:
     title: Reviewer
     separator: ': '
-    description: ACL ARR
+    description: ACL ARR, NeurIPS, ICML, Neural Networks
   zh:
     title: 审稿人
     separator: ：

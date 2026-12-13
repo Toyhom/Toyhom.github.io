@@ -1,3 +1,32 @@
+- title: 'Policy Speaks Volumes: Persona-Profile-to-Policy Optimization for Role-Playing Agents'
+  authors: <strong><ins>Yihong Tang</ins></strong>, Kehai Chen, Long Bang, Xuefeng Bai, Mingzhen Zhou,
+    Shuai Zheng, Min Zhang.
+  venue: AAAI 2027 (CCF-A).
+  category: representative
+  abstract_status: pending
+  links: []
+- title: 'Character-R1: Enhancing Role-Aware Reasoning in Role-Playing Agents via RLVR'
+  authors: <strong><ins>Yihong Tang</ins></strong>, Kehai Chen, Xuefeng Bai, Benyou Wang, Zeming Liu,
+    Haifeng Wang, Min Zhang.
+  venue: TASLP (CCF-B, JCR Q1).
+  category: representative
+  abstract: 'Current role-playing agents (RPAs) are typically constructed by imitating surface-level behaviors,
+    but this approach lacks internal cognitive consistency, often causing out-of-character errors in complex
+    situations. To address this, we propose Character-R1, a framework designed to provide comprehensive
+    verifiable reward signals for effective role-aware reasoning, which are missing in recent studies.
+    Specifically, our framework comprises three core designs: (1) Cognitive Focus Reward, which enforces
+    explicit label-based analysis of 10 character elements (e.g., worldview) to structure internal cognition;
+    (2) Reference-Guided Reward, which utilizes overlap-based metrics with reference responses as optimization
+    anchors to enhance exploration and performance; and (3) Character-Conditioned Reward Normalization,
+    which adjusts reward distributions based on character categories to ensure robust optimization across
+    heterogeneous roles. Extensive experiments demonstrate that Character-R1 significantly outperforms
+    existing methods in knowledge, memory and others.'
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2601.04611
+  abstract_source: https://arxiv.org/abs/2601.04611
+  abstract_verified: '2026-09-16'
+  abstract_status: verified
 - title: 'CRPO: Character-centric Group Relative Policy Optimization for Role-aware Reasoning in Role-playing
     Agents'
   authors: <strong><ins>Yihong Tang</ins></strong>, Kehai Chen, Liang Yue, Benyou Wang, Min Zhang.
@@ -111,6 +140,35 @@
     url: https://aclanthology.org/2023.acl-long.299/
   abstract_source: https://aclanthology.org/2023.acl-long.299/
   abstract_verified: '2026-09-16'
+  abstract_status: verified
+- title: 'Know Where You Stand: Memory-Source Choice in Long-Context Dialogue Agents'
+  authors: Caishen Zhou, <strong><ins>Yihong Tang</ins></strong>, Xuefeng Bai, Kehai Chen, Min Zhang.
+  venue: NeurIPS 2026 (CCF-A).
+  category: other
+  abstract: 'Memory enables long-context dialogue agents to maintain user state across many turns, but
+    it also introduces a fundamental source-choice problem: grounding the response in the immediate context
+    or retrieved prior memory? A wrong choice incurs two complementary costs: neglecting valid aged-out
+    evidence, or overwriting sufficient context with stale memory. Existing systems and benchmarks largely
+    conflate retrieval with source choice, relying on the model to resolve it implicitly and leaving this
+    critical decision largely unexplored. In this paper, we introduce MSBench, a controlled benchmark
+    that isolates source choice by pairing questions answerable exclusively from context with those requiring
+    prior memory. Under this protocol, strategies that depend on the model''s implicit judgment exhibit
+    sharply degraded performance, exposing the limits of leaving source choice ungoverned. To this end,
+    we propose the Memory-Source Reasoner (MSR), which frames source choice as an explicit metacognitive
+    decision: it reasons about contextual sufficiency, answers directly when appropriate, and selectively
+    retrieves missing evidence otherwise. Experimental results show that MSR achieves the best overall
+    accuracy and selection accuracy across four answer backbones. On the primary GPT-5-mini run, it improves
+    over the best non-MSR baselines by 12.6 points in overall accuracy and 6.3 points in selection accuracy.
+    Our benchmark, code, prompts, and evaluation scripts will be released at https://github.com/Jockeylove/MSBench.'
+  links:
+  - label: Paper
+    url: https://neurips.cc/virtual/2026/loc/sydney/poster/150463
+  - label: Code
+    url: https://github.com/Jockeylove/MSBench
+  - label: Project
+    url: https://jockeylove.github.io/MSBench/
+  abstract_source: https://neurips.cc/virtual/2026/loc/sydney/poster/150463
+  abstract_verified: '2026-12-13'
   abstract_status: verified
 - title: 'REG: Retrieval via Emotion Similarity for Guiding Empathetic Dialogue Generation'
   authors: Xu Wang, Bo Wang, Yang Xiang, <strong><ins>Yihong Tang</ins></strong>, Dongming Zhao, Zifei
@@ -293,28 +351,6 @@
   - label: Paper
     url: https://aclanthology.org/2024.naacl-long.341/
   abstract_source: https://aclanthology.org/2024.naacl-long.341/
-  abstract_verified: '2026-09-16'
-  abstract_status: verified
-- title: 'Character-R1: Enhancing Role-Aware Reasoning in Role-Playing Agents via RLVR'
-  authors: <strong><ins>Yihong Tang</ins></strong>, Kehai Chen, Xuefeng Bai, Benyou Wang, Zeming Liu,
-    Haifeng Wang, Min Zhang.
-  venue: arXiv
-  category: preprint
-  abstract: 'Current role-playing agents (RPAs) are typically constructed by imitating surface-level behaviors,
-    but this approach lacks internal cognitive consistency, often causing out-of-character errors in complex
-    situations. To address this, we propose Character-R1, a framework designed to provide comprehensive
-    verifiable reward signals for effective role-aware reasoning, which are missing in recent studies.
-    Specifically, our framework comprises three core designs: (1) Cognitive Focus Reward, which enforces
-    explicit label-based analysis of 10 character elements (e.g., worldview) to structure internal cognition;
-    (2) Reference-Guided Reward, which utilizes overlap-based metrics with reference responses as optimization
-    anchors to enhance exploration and performance; and (3) Character-Conditioned Reward Normalization,
-    which adjusts reward distributions based on character categories to ensure robust optimization across
-    heterogeneous roles. Extensive experiments demonstrate that Character-R1 significantly outperforms
-    existing methods in knowledge, memory and others.'
-  links:
-  - label: Paper
-    url: https://arxiv.org/abs/2601.04611
-  abstract_source: https://arxiv.org/abs/2601.04611
   abstract_verified: '2026-09-16'
   abstract_status: verified
 - title: 'Through the Lens of Character: Resolving Modality-Role Interference in Multimodal Role-Playing

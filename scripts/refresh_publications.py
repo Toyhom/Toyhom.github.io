@@ -35,6 +35,12 @@ def fetch_metadata(url):
                 [" ".join([a.get("given", ""), a.get("family", "")]).strip()
                  for a in record.get("author", [])])
     soup = BeautifulSoup(response.text, "html.parser")
+    if url.startswith("https://neurips.cc/virtual/") and soup.select_one(".event-title"):
+        def text(selector):
+            node = soup.select_one(selector)
+            return node.get_text(" ", strip=True) if node else ""
+        return (text(".event-title"), text(".abstract-text-inner"),
+                [name.strip() for name in text(".event-organizers").split("⋅")])
     title = soup.select_one('meta[name="citation_title"]')
     title = title.get("content", "") if title else ""
     abstract = soup.select_one(".acl-abstract, blockquote.abstract, section.item.abstract, .abstract")

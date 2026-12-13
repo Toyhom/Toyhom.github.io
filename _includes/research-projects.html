@@ -1,11 +1,13 @@
 {% assign project_lang = include.lang | default: "en" %}
+{% assign current_month = site.time | date: "%Y/%m" %}
 <div class="research-projects">
   {% for project in site.data.research_projects %}
   {% assign details = project[project_lang] | default: project.en %}
+  {% assign start_month = project.en.period | split: " - " | first %}
   <article class="project-card">
     <div class="project-card__header">
       <h3 class="project-card__title">{{ details.title | escape }}</h3>
-      <span class="project-card__period">{{ details.period | escape }}</span>
+      <span class="project-card__period">{% if start_month > current_month %}{% if project_lang == "zh" %}即将开展{% else %}Upcoming{% endif %} · {% endif %}{{ details.period | escape }}</span>
     </div>
     <p class="project-card__role">{{ details.role | escape }}</p>
   </article>
