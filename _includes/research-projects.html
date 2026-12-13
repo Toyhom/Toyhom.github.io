@@ -1,13 +1,20 @@
 {% assign project_lang = include.lang | default: "en" %}
-<div class="research-projects">
+<div class="research-projects" lang="{{ project_lang }}">
   {% for project in site.data.research_projects %}
   {% assign details = project[project_lang] | default: project.en %}
   <article class="project-card">
     <div class="project-card__header">
-      <h3 class="project-card__title">{{ details.title | escape }}</h3>
+      <h3 class="project-card__title">{{ details.title | escape }}{% if project_lang == "en" and project.zh.title %} <span lang="zh">（{{ project.zh.title | escape }}）</span>{% endif %}</h3>
       <span class="project-card__period">{{ details.period | escape }}</span>
     </div>
-    <p class="project-card__role">{{ details.role | escape }}</p>
+    <p class="project-card__role">
+      {% if project_lang == "en" and project.zh.role contains " · " and details.role contains " · " %}
+        {% assign program = details.role | split: " · " | first %}
+        {{ program | escape }} <span lang="zh">（{{ project.zh.role | split: " · " | first | escape }}）</span>{{ details.role | remove_first: program | escape }}
+      {% else %}
+        {{ details.role | escape }}
+      {% endif %}
+    </p>
   </article>
   {% endfor %}
 </div>
