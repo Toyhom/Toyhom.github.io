@@ -1,13 +1,30 @@
 {% assign pub = include.pub %}
+{% assign venue_short = pub.venue | split: "(" | first | split: "." | first | strip %}
+{% assign primary_link = pub.links | first %}
 <article class="publication-card">
-  <div class="publication-card__title">{{ pub.title }}</div>
-  <div class="publication-card__authors">{{ pub.authors }}</div>
-  <div class="publication-card__meta">
-    <span>{{ pub.venue }}</span>
-    {% if pub.links %}
+  <div class="publication-card__venue-col">
+    <span class="publication-card__badge">{{ venue_short | escape }}</span>
+  </div>
+  <div class="publication-card__body">
+    <div class="publication-card__title">
+      {% if primary_link.url and primary_link.url != blank %}
+        <a href="{{ primary_link.url | escape }}" target="_blank" rel="noopener">{{ pub.title | escape }}</a>
+      {% else %}
+        {{ pub.title | escape }}
+      {% endif %}
+    </div>
+    <div class="publication-card__authors">{{ pub.authors }}</div>
+    <div class="publication-card__meta">
+      {% if pub.venue contains "(CCF-" %}
+        {% assign rating = pub.venue | split: "(CCF-" | last | split: ")" | first | prepend: "(CCF-" | append: ")" | escape %}
+        {% capture highlighted %}<span class="publication-card__rating">{{ rating }}</span>{% endcapture %}
+        <span>{{ pub.venue | escape | replace_first: rating, highlighted }}</span>
+      {% else %}
+        <span>{{ pub.venue | escape }}</span>
+      {% endif %}
       {% for link in pub.links %}
-        <a class="publication-card__link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+        <a class="publication-card__link" href="{{ link.url | escape }}" target="_blank" rel="noopener">[{{ link.label | escape }}]</a>
       {% endfor %}
-    {% endif %}
+    </div>
   </div>
 </article>

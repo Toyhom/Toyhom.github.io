@@ -204,28 +204,75 @@ a, .archive a, .greedy-nav a, .page__footer a, .author__urls a {
   color: #4b5563;
 }
 .publication-card {
-  padding: 0.72rem 0;
-  overflow-wrap: anywhere;
-  &:not(:last-child) { border-bottom: 1px solid #f1f3f5; }
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 0.6rem 0.7rem;
+  margin: 0 -0.7rem;
+  border-radius: 8px;
+  transition: background-color 0.16s ease;
+  &:hover { background-color: #f7f9fa; }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
 }
+.publication-card__venue-col { line-height: 1; }
+.publication-card__badge {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  .publication-section--featured & { background: #edf5f2; color: #255d4e; }
+  .publication-section--other & { background: #eef3f8; color: #2c5678; }
+  .publication-section--preprint & { background: #f3f4f6; color: #5c6470; }
+}
+.publication-card__body { overflow-wrap: anywhere; }
 .publication-card__title {
   font-size: 0.98rem;
   font-weight: 600;
-  color: var(--text-strong);
-  line-height: 1.4;
+  line-height: 1.42;
+  color: #1f4e73;
+
+  a { color: inherit; }
+  a:hover { color: #133652; }
 }
 .publication-card__authors {
-  font-size: 0.9rem;
-  color: #525866;
+  font-size: 0.89rem;
+  color: #555c68;
   line-height: 1.5;
-  margin-top: 0.2rem;
+  margin-top: 0.22rem;
+
+  u, ins {
+    color: #18181b;
+    font-weight: 600;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: #9ca3af;
+    text-underline-offset: 2px;
+  }
 }
 .publication-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.15rem 0.65rem;
-  font-size: 0.88rem;
-  color: #374151;
-  margin-top: 0.22rem;
-  span { font-weight: 600; }
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #5c6470;
+  margin-top: 0.28rem;
+}
+.publication-card__rating { color: #8c5e34; }
+.publication-card__meta .publication-card__link {
+  color: #2f5d7c;
+  font-weight: 500;
+  &:hover { color: #133652; }
 }

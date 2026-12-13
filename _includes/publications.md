@@ -13,7 +13,7 @@
     {% endfor %}
   </section>
 
-  <section class="publication-section">
+  <section class="publication-section publication-section--other">
     <div class="publication-section__header">
       <h3 class="publication-section__title">Other Publications</h3>
       <span class="publication-section__count">{{ other_publications | size }} papers</span>
@@ -23,7 +23,7 @@
     {% endfor %}
   </section>
 
-  <section class="publication-section">
+  <section class="publication-section publication-section--preprint">
     <div class="publication-section__header">
       <h3 class="publication-section__title">Preprints</h3>
       <span class="publication-section__count">{{ preprint_publications | size }} papers</span>
