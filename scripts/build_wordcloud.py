@@ -30,7 +30,8 @@ def select_terms(terms):
 
 def corpus():
     papers = yaml.safe_load((ROOT / "_data/publications.yml").read_text(encoding="utf-8"))
-    return [{"title": p.get("title", ""), "abstract": p.get("abstract", "")} for p in papers]
+    return [{"title": p.get("title", ""), "abstract": p.get("abstract", "")}
+            for p in papers if p.get("category") == "representative"]
 
 
 def fingerprint(papers):

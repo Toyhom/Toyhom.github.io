@@ -42,7 +42,7 @@ author_profile: true
 
 {% include research-projects.html lang="en" %}
 
-## 📚 Publication (* indicates co-first authors)
+## 📚 Selected Publications
 
 {% include publications.md %}
 

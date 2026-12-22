@@ -15,7 +15,7 @@ class HomepageDataTests(unittest.TestCase):
             with self.subTest(title=paper["title"]):
                 for field in ("title", "authors", "venue"):
                     self.assertTrue(paper.get(field), field)
-                self.assertIn(paper["category"], ("representative", "other", "preprint"))
+                self.assertEqual(paper["category"], "representative")
                 if paper["abstract_status"] == "pending":
                     self.assertEqual(paper["links"], [])
                     for field in ("abstract", "abstract_source", "abstract_verified"):

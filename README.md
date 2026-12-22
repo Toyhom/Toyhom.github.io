@@ -33,7 +33,7 @@ To support this, all changes to the underlying code appear as a closed issue wit
 
 ## 主页内容维护（中英文共用）
 
-- 论文数据保存在 `_data/publications.yml`；原始摘要、来源和核验日期用于生成词云。
+- 仅将精选论文（`category: representative`）写入 `_data/publications.yml`；原始摘要、来源和核验日期用于生成词云。
 - 研究区块的原始文案保存在 `_data/research_map.yml`，页面只保留左上角标题。
   词云使用正常紧凑布局，不显示中央卡片、来源说明、底部图例、统计或词频表。
   图片为压缩后的索引色 PNG，不依赖访问者的 JavaScript。
@@ -56,13 +56,13 @@ DejaVu Sans Bold，也可用 `WORDCLOUD_FONT` 指定字体文件。生成后一�
 `_data/research_wordcloud.yml`。该数据文件仅用于图片缓存版本和离线核验，不显示在网页上。
 标题和摘要各计一次，过滤常见英文停用词及论文中的泛化表述，合并常见复数；
 不使用手工关键词加权。`scripts/build_wordcloud.py` 的 `MIN_FREQUENCY = 8` 控制
-最低词频，`MAX_WORDS = 28` 控制数量上限，目前筛出 24 词。字号使用归一化词频的
+最低词频，`MAX_WORDS = 28` 控制数量上限。字号使用归一化词频的
 1.25 次幂映射，最大/最小约 5.5 倍。颜色由固定调色盘随机分配，固定随机种子保证
 重复生成不会变色，与主题类别无关。图片内容哈希用于缓存版本，改样式也会刷新缓存。
 
 摘要采集支持 ACL Anthology、arXiv、NeurIPS 和 Crossref，核对标题与作者。
 失败时保留原数据并返回非零退出码，不生成虚构摘要。脚本只更新本地已有条目，
-不会把同名作者的论文自动加入列表。首次核验与来源说明见 `scripts/PUBLICATION_AUDIT.md`。
+不会把同名作者的论文自动加入列表。
 
 ### 个人网站图标
 

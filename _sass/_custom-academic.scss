@@ -164,7 +164,7 @@ a, .archive a, .greedy-nav a, .page__footer a, .author__urls a {
 .research-constellation__caption { font-size: 0.8rem; color: #9ca3af; }
 
 // Projects
-.project-card__header, .publication-section__header {
+.project-card__header {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -178,7 +178,7 @@ a, .archive a, .greedy-nav a, .page__footer a, .author__urls a {
   font-weight: 600;
   line-height: 1.45;
 }
-.project-card__period, .publication-section__count {
+.project-card__period {
   color: var(--text-muted);
   font-size: 0.88rem;
 }
@@ -188,21 +188,7 @@ a, .archive a, .greedy-nav a, .page__footer a, .author__urls a {
   font-size: 0.92rem;
 }
 
-// Publications
-.publication-section + .publication-section { margin-top: 1.75rem; }
-.publication-section__header {
-  border-bottom: 1px solid #e5e7eb;
-  padding-bottom: 0.35rem;
-  margin-bottom: 0.5rem;
-}
-.publication-section__title {
-  margin: 0;
-  font-size: 0.92rem;
-  font-weight: 650;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #4b5563;
-}
+// Selected publications
 .publication-card {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
@@ -232,9 +218,8 @@ a, .archive a, .greedy-nav a, .page__footer a, .author__urls a {
   text-align: center;
   overflow-wrap: anywhere;
 
-  .publication-section--featured & { background: #edf5f2; color: #255d4e; }
-  .publication-section--other & { background: #eef3f8; color: #2c5678; }
-  .publication-section--preprint & { background: #f3f4f6; color: #5c6470; }
+  background: #edf5f2;
+  color: #255d4e;
 }
 .publication-card__body { overflow-wrap: anywhere; }
 .publication-card__title {

@@ -44,7 +44,7 @@ redirect_from:
 
 {% include research-projects.html lang="zh" %}
 
-## 📚 Publication（*表示共同一作）
+## 📚 Selected Publications
 
 {% include publications.md %}
 
