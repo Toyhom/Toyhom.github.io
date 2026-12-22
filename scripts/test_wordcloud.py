@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 from PIL import Image
-from build_wordcloud import corpus, fingerprint, frequencies, select_terms, MIN_FREQUENCY, MAX_WORDS
+from build_wordcloud import corpus, local_source, fingerprint, frequencies, select_terms, MIN_FREQUENCY, MAX_WORDS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,9 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 class WordcloudImageTests(unittest.TestCase):
     def test_images_match_current_corpus(self):
         manifest = yaml.safe_load((ROOT / "_data/research_wordcloud.yml").read_text())
-        self.assertEqual(manifest["corpus_hash"], fingerprint(corpus()))
-        self.assertEqual(manifest["publications"], len(corpus()))
-        self.assertEqual(manifest["terms"], select_terms(frequencies(corpus())))
+        if local_source() is None:
+            self.skipTest("Full corpus is only available on the maintainer's machine")
+        papers = corpus()
+        self.assertEqual(manifest["corpus_hash"], fingerprint(papers))
+        self.assertEqual(manifest["publications"], len(papers))
+        self.assertEqual(manifest["abstracts"], sum(bool(p["abstract"]) for p in papers))
+        self.assertEqual(manifest["terms"], select_terms(frequencies(papers)))
+
+    def test_public_images(self):
+        manifest = yaml.safe_load((ROOT / "_data/research_wordcloud.yml").read_text())
         self.assertTrue(all(t["count"] >= MIN_FREQUENCY for t in manifest["terms"]))
         self.assertLessEqual(len(manifest["terms"]), MAX_WORDS)
         image_paths = [ROOT / "images/research-wordcloud.png", ROOT / "images/research-wordcloud-mobile.png"]

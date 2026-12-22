@@ -28,10 +28,28 @@ def select_terms(terms):
     return [term for term in terms if term["count"] >= MIN_FREQUENCY][:MAX_WORDS]
 
 
+def local_source():
+    result = subprocess.run(["git", "config", "--local", "--get", "wordcloud.source"],
+                            cwd=ROOT, capture_output=True, encoding="utf-8")
+    if not result.stdout.strip():
+        return None
+    source = (ROOT / result.stdout.strip()).resolve()
+    if source.is_relative_to(ROOT):
+        raise ValueError("Keep the full publication list outside the website repository.")
+    return source
+
+
 def corpus():
-    papers = yaml.safe_load((ROOT / "_data/publications.yml").read_text(encoding="utf-8"))
-    return [{"title": p.get("title", ""), "abstract": p.get("abstract", "")}
-            for p in papers if p.get("category") == "representative"]
+    source = local_source()
+    if source is None:
+        raise RuntimeError("Configure wordcloud.source before rebuilding. Existing images are unchanged.")
+    papers = yaml.safe_load(source.read_text(encoding="utf-8"))
+    selected = yaml.safe_load((ROOT / "_data/publications.yml").read_text(encoding="utf-8"))
+    # Keep the full list in its original order, applying updates to selected papers.
+    by_title = {p["title"]: p.get("abstract", "") for p in papers}
+    for paper in selected:
+        by_title[paper["title"]] = paper.get("abstract") or by_title.get(paper["title"], "")
+    return [{"title": title, "abstract": abstract} for title, abstract in by_title.items()]
 
 
 def fingerprint(papers):
