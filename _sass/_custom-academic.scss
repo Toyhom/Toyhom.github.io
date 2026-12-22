@@ -145,10 +145,6 @@ a, .archive a, .greedy-nav a, .page__footer a, .author__urls a {
 }
 
 // Research overview
-.research-constellation__title {
-  color: var(--text-strong);
-  font-weight: 600;
-}
 .research-constellation__stage { margin: 0.5rem 0; }
 .research-constellation__cloud, .research-constellation__cloud img {
   display: block;
@@ -161,7 +157,6 @@ a, .archive a, .greedy-nav a, .page__footer a, .author__urls a {
   object-fit: contain;
   @media (max-width: 640px) { aspect-ratio: 720 / 680; }
 }
-.research-constellation__caption { font-size: 0.8rem; color: #9ca3af; }
 
 // Selected publications
 .publication-card {

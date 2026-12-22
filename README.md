@@ -35,7 +35,7 @@ To support this, all changes to the underlying code appear as a closed issue wit
 
 - 仅将精选论文（`category: representative`）写入 `_data/publications.yml`。
 - 词云使用仓库外的完整论文数据，按标题合并精选论文更新。用 `git config --local wordcloud.source "/path/to/publications.yml"` 指定本机文件。未配置时不会用精选列表覆盖词云。
-- 研究区块的原始文案保存在 `_data/research_map.yml`，页面只保留左上角标题。
+- 研究图谱栏目只显示词云图，不显示副标题或注脚。
   词云使用正常紧凑布局，不显示中央卡片、来源说明、底部图例、统计或词频表。
   图片为压缩后的索引色 PNG，不依赖访问者的 JavaScript。
 - 科研贡献从 `_data/research_contributions.yml` 读取。`en` / `zh` 各自保留

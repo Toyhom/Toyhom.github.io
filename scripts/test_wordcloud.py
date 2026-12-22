@@ -43,16 +43,13 @@ class WordcloudImageTests(unittest.TestCase):
         template = (ROOT / "_includes/research-map.html").read_text(encoding="utf-8")
         self.assertIn("<img ", template)
         self.assertIn("<picture ", template)
-        for unwanted in ("<figure", "<script", "Research in words", "<details", "figcaption",
+        for unwanted in ("research-constellation__header", "research-constellation__title",
+                         "research-constellation__caption", "map.core_title",
+                         "<figure", "<script", "Research in words", "<details", "figcaption",
                          "论文中的研究关键词", "research-wordcloud__status",
                          "research-constellation__core", "research-constellation__legend",
                          "source_note", "{{ map.outcome }}", "Auto-built", "Role & persona"):
             self.assertNotIn(unwanted, template)
-        for original in ("{{ map.core_title }}", "research-constellation__header"):
-            self.assertIn(original, template)
-        data = yaml.safe_load((ROOT / "_data/research_map.yml").read_text(encoding="utf-8"))
-        self.assertEqual(data["en"]["core_title"], "Human-like Agents")
-        self.assertEqual(data["zh"]["core_title"], "拟人化智能体")
 
     def test_frequency_threshold(self):
         self.assertEqual(select_terms([{"term": "test", "count": MIN_FREQUENCY-1}]), [])
