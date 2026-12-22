@@ -163,31 +163,6 @@ a, .archive a, .greedy-nav a, .page__footer a, .author__urls a {
 }
 .research-constellation__caption { font-size: 0.8rem; color: #9ca3af; }
 
-// Projects
-.project-card__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.2rem 1rem;
-}
-.project-card + .project-card { margin-top: 1rem; }
-.project-card__title {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-.project-card__period {
-  color: var(--text-muted);
-  font-size: 0.88rem;
-}
-.project-card__role {
-  margin: 0.2rem 0 0;
-  color: #4b5563;
-  font-size: 0.92rem;
-}
-
 // Selected publications
 .publication-card {
   display: grid;

@@ -38,10 +38,6 @@ author_profile: true
 
 {% include research-map.html lang="en" %}
 
-## 🧪 Research Projects
-
-{% include research-projects.html lang="en" %}
-
 ## 📚 Selected Publications
 
 {% include publications.md %}

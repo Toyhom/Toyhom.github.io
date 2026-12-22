@@ -29,15 +29,6 @@ class HomepageDataTests(unittest.TestCase):
         sources = [p["abstract_source"] for p in papers if p["abstract_status"] == "verified"]
         self.assertEqual(len(sources), len(set(sources)))
 
-    def test_projects(self):
-        projects = yaml.safe_load((ROOT / "_data/research_projects.yml").read_text(encoding="utf-8"))
-        self.assertEqual(len(projects), len({p["id"] for p in projects}))
-        for project in projects:
-            for lang in ("en", "zh"):
-                for field in ("title", "period", "role"):
-                    self.assertTrue(project[lang][field])
-            self.assertRegex(project["en"]["period"], r"^\d{4}/\d{2} - \d{4}/\d{2}$")
-
     def test_contributions(self):
         entries = yaml.safe_load((ROOT / "_data/research_contributions.yml").read_text(encoding="utf-8"))
         self.assertEqual(len(entries), len({e["id"] for e in entries}))

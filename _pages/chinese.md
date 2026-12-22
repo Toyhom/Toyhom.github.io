@@ -40,10 +40,6 @@ redirect_from:
 
 {% include research-map.html lang="zh" %}
 
-## 🧪 科研项目
-
-{% include research-projects.html lang="zh" %}
-
 ## 📚 Selected Publications
 
 {% include publications.md %}
