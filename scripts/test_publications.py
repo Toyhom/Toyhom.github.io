@@ -10,6 +10,7 @@ class HomepageDataTests(unittest.TestCase):
     def test_publications(self):
         papers = yaml.safe_load((ROOT / "_data/publications.yml").read_text(encoding="utf-8"))
         self.assertTrue(papers)
+        self.assertLessEqual(len(papers), 5)
         self.assertEqual(len(papers), len({p["title"].lower() for p in papers}))
         for paper in papers:
             with self.subTest(title=paper["title"]):
